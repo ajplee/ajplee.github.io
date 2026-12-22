@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121619"><meta name="description" content="Explore Toronto on foot or by bike. Import GPX files, record a route and see how much of your neighbourhood you’ve covered.">
+<link rel="icon" href="./mark.svg"><link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
+<title>Stride · Toronto street explorer</title><link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><img src="./mark.svg" width="35" height="35" alt="">Stride</div>
+<span class="city"><i data-lucide="map-pin"></i>Toronto, ON</span>
+<nav>
+<button id="help" aria-label="How it works"><i data-lucide="circle-help"></i><span>How it works</span></button>
+<button id="record" class="outline" aria-label="Record GPS route"><i data-lucide="radio"></i><span>Record</span></button>
+<button id="upload" class="primary"><i data-lucide="upload"></i>Upload GPX</button>
+</nav>
+</header>
+<main>
+<canvas id="map" tabindex="0" aria-label="Toronto street map. Drag to pan, scroll or pinch to zoom. Use arrow keys and plus or minus to navigate. Tap a street for its name."></canvas>
+<div id="busy" role="status">Loading Toronto streets…</div>
+<aside id="panel">
+<button id="grip" aria-label="Show routes" aria-expanded="false"><span></span></button>
+<div id="body">
+<section class="summary">
+<button id="area" class="selector" aria-haspopup="dialog"><i data-lucide="map"></i><span id="region">Downtown Toronto</span><i data-lucide="chevron-down"></i></button>
+<div class="stat">
+<div class="label">Street coverage <button id="explain" aria-label="How is street coverage calculated?"><i data-lucide="info"></i></button></div>
+<div class="big"><span id="pct">—</span><span class="unit">%</span></div>
+<img src="./skyline.svg" alt="" class="skyline">
+</div>
+<div class="meter"><div id="meter"></div></div>
+<div class="numbers" aria-live="polite"><span><b id="explored">—</b> explored</span><span id="total">—</span></div>
+</section>
+<section class="routes">
+<div class="heading"><h2>Routes <span id="count">3</span></h2><button id="visibility">Hide all</button></div>
+<div id="routeList"></div>
+<div class="samples"><i data-lucide="flask-conical"></i>Sample routes<button id="sampleSwitch" class="switch" role="switch" aria-label="Include sample routes" aria-checked="true"></button></div>
+</section>
+</div>
+<button id="drawer" aria-expanded="false"><span id="mobileCount">3 routes</span><i data-lucide="chevron-up"></i></button>
+</aside>
+<div class="tools">
+<button id="layers" aria-label="Map layers" aria-expanded="false" title="Map layers"><i data-lucide="layers"></i></button>
+<div class="toolgroup"><button id="plus" aria-label="Zoom in" title="Zoom in"><i data-lucide="plus"></i></button><button id="minus" aria-label="Zoom out" title="Zoom out"><i data-lucide="minus"></i></button></div>
+<button id="fit" aria-label="Fit selected area" title="Fit selected area"><i data-lucide="scan"></i></button>
+</div>
+<div class="popover" id="layerMenu" hidden>
+<h3>Map layers</h3>
+<label><input type="checkbox" id="boundary" checked>Area boundary</label>
+<label><input type="checkbox" id="labels" checked>Map labels</label>
+<label><input type="checkbox" id="raw">Original GPS tracks</label>
+</div>
+<div id="legend"><span><em class="multicolor"></em>Explored</span><span><em></em>Unexplored</span><span id="areaKey"><em></em>Area boundary</span></div>
+<div id="scale"></div>
+<a class="credit" href="https://open.toronto.ca/open-data-licence/" target="_blank" rel="noopener noreferrer">City of Toronto Open Data</a>
+<div id="recorder" hidden>
+<div class="liveTitle"><b id="time">00:00</b><span id="gpsText">Getting GPS…</span></div>
+<div class="liveBtns"><button id="pause" class="outline">Pause</button><button id="finish" class="primary">Finish</button><button id="cancelGps" aria-label="Discard recording"><i data-lucide="x"></i></button></div>
+</div>
+<div id="toast" role="status" hidden></div>
+</main>
+<dialog aria-labelledby="title" id="dialog"><div class="modalhead"><h2 id="title"></h2><button id="close" aria-label="Close"><i data-lucide="x"></i></button></div><div id="content"></div></dialog>
+<input id="file" type="file" multiple accept=".gpx,application/gpx+xml" hidden>
+</body></html>

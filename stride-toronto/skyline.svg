@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 106" fill="none">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+ <stop stop-color="#b4f35a" stop-opacity=".30"/><stop offset="1" stop-color="#a8ec4e" stop-opacity=".025"/>
+ </linearGradient>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".2" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="m"><rect width="205" height="106" fill="url(#fade)"/></mask>
+ <pattern id="windows" patternUnits="userSpaceOnUse" width="3.8" height="4.3"><path d="M1 0V2" stroke="#a9d777" opacity=".56" stroke-width="1.1"/></pattern>
+</defs>
+<g mask="url(#m)" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M0 91H16V77H22V82H27V65H33V66H36V80H41V61H44V54H52V56H55V76H60V67H66V84H76V65H80V72H91V46H99V68H109V50H112V46H117V59H125V53H136V76H142V65H151V57H154V59H159V72H167V46H173V51H177V64H183V72H188V68H197V86H205V96H0Z" fill="#678259" opacity=".34" stroke="#89aa6b" stroke-width=".7"/>
+ <path d="M15 94V88H24V73H33V86H41V76H51V64H56V61H60V76H67V86H73L78 45L74 42L73 39L75 37L77 36V33H79L80 13L81 33H83V36L86 37L87 40L86 42L82 45L86 82H93V71H102V56L107 52V61H118V38L128 35V72H132V51H138V34H141V30H148V34H150V70H156V59H162V80H168V62H177V75H184V79H190V69H200V94Z" stroke="#b5eb79" stroke-width="1" fill="url(#g)"/>
+ <path d="M80 6V32M74 39H86M75 42H85M77 36H83M80 46V80M123 37V75M141 35V68M146 35V66M137 53V87M104 56V78M172 63V80" stroke="#a0d16c" stroke-width=".8"/>
+ <path d="M22 90Q32 75 51 75Q71 74 84 89L83 92H20ZM76 89Q65 77 52 76Q37 76 30 89ZM17 92H96" stroke="#a7d96e" fill="#263425"/>
+ <path d="M91 93V83H98V76H104V68H113V79H117V71H128V78H137V63H144V84H151V71H161V88H171V79H182V94ZM71 93V87H76V92" fill="#243224" stroke="#91bf60" stroke-width=".9"/>
+ <path fill="url(#windows)" d="M122 41H128V68H122ZM141 37H148V62H141ZM107 70H113V84H107ZM119 76H126V93H119ZM152 73H159V89H152ZM25 75H31V83H25Z"/>
+ <path d="M5 95H200M24 98H81M107 98H169M53 101H124M139 101H151" stroke="#a6d071" stroke-width=".85" opacity=".64"/>
+</g></svg>
