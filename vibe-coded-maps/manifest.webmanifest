@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Vibe Coded Maps",
+  "short_name": "Vibe Maps",
+  "description": "Explore Toronto streets, record walks, and review your coverage.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcfbf7",
+  "theme_color": "#285b43",
+  "lang": "en-CA",
+  "icons": [
+    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
